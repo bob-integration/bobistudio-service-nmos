@@ -189,10 +189,14 @@ def decouvrir(duree_s=6):
             pass
 
     zc = Zeroconf()
+    browser = None
     try:
-        ServiceBrowser(zc, "_%s._tcp.local." % TYPE_DNSSD, _L())
+        browser = ServiceBrowser(zc, "_%s._tcp.local." % TYPE_DNSSD, _L())
         time.sleep(duree_s)
     finally:
+        # cancel() before close(), or the browser thread is leaked (cf. decouverte._sonder).
+        if browser is not None:
+            browser.cancel()
         zc.close()
     return sorted([t for t in trouves if t[2] < 100], key=lambda t: t[2])
 

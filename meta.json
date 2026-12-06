@@ -1,7 +1,10 @@
 {
-  "version": "0.4.5",
+  "version": "0.4.6",
   "published_at": "2026-11-12",
   "changes": {
+    "Découverte mDNS sans fuite de fils (0.4.6)": [
+      "Chaque sondage mDNS (découverte du registre, IS-09) annule son ServiceBrowser avant de fermer Zeroconf. Fermer Zeroconf seul laissait le fil du navigateur bloqué pour toujours : sans registre NMOS sur le réseau, environ 250 fils perdus par heure dans l'orchestrateur."
+    ],
     "Correctif de sécurité (0.4.5)": [
       "Les valeurs reçues du réseau (SDP d'une connexion IS-05, identifiant et URL de manifeste d'un sender distant) sont validées avant d'être passées à une commande sur le nœud. Une valeur hors de sa forme attendue est abandonnée."
     ],

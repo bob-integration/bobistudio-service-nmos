@@ -271,12 +271,21 @@ def _sonder(duree_s):
     except Exception:
         return []
     zc = Zeroconf()
+    browser = None
     try:
-        ServiceBrowser(zc, "_%s._tcp.local." % TYPE_DNSSD, _Ecouteur())
+        browser = ServiceBrowser(zc, "_%s._tcp.local." % TYPE_DNSSD, _Ecouteur())
         time.sleep(duree_s)
     except Exception as e:
         log.warning("nmos/découverte : sondage échoué (%s)", e)
     finally:
+        # cancel() BEFORE close(): closing the Zeroconf alone leaves the browser thread blocked
+        # on its queue forever — one thread leaked per probe, ~250 an hour with no registry on
+        # the network (1650 threads after 6 h, measured 2026-12-05).
+        try:
+            if browser is not None:
+                browser.cancel()
+        except Exception:
+            pass
         try:
             zc.close()
         except Exception:
