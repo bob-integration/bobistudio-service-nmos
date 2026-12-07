@@ -2868,10 +2868,17 @@ def subscriptions_actives(vmid):
 
 
 def nb_sessions_rx_attendues(vmid, essence="video"):
-    """Nombre de sessions RX d'une essence que le moteur `vmid` DEVRAIT servir (abonnements IS-05
-    actifs côté orchestrateur). 0 = rien d'attendu (un moteur vide est alors NORMAL)."""
+    """Number of RX sessions of one essence the engine `vmid` SHOULD serve (active IS-05
+    subscriptions on the orchestrator side). 0 = nothing expected (an empty engine is then NORMAL).
+
+    MXL-transport subscriptions are NOT counted: the engine never serves them as RX sessions (cf.
+    `_transport_is_mxl`, `repush_subscriptions` leaves them out for the same reason). Counted, they
+    made the denominator grow with every cable laid on the bus: engine 1346 on 2026-11-28 was
+    reported « 4/9 sessions, came back EMPTY » after each redeploy while its 4 RTP inputs all ran —
+    the 5 others were MXL receivers, and no redeploy could ever serve them."""
     return sum(1 for _, st in subscriptions_actives(vmid)
-               if (st.get("essence") or "video") == essence)
+               if (st.get("essence") or "video") == essence
+               and not _transport_is_mxl(st.get("active")))
 
 
 def _transport_is_mxl(active):

@@ -1,7 +1,10 @@
 {
-  "version": "0.4.6",
-  "published_at": "2026-11-12",
+  "version": "0.4.7",
+  "published_at": "2026-12-07",
   "changes": {
+    "Sessions RX attendues sans les abonnements MXL (0.4.7)": [
+      "Le nombre de sessions RX qu'un moteur devrait servir ne compte plus les abonnements de transport MXL : le moteur ne les sert jamais en RX. Un moteur avec 4 entrées RTP et 5 récepteurs MXL était signalé « 4/9, revenu vide » après chaque redéploiement."
+    ],
     "Découverte mDNS sans fuite de fils (0.4.6)": [
       "Chaque sondage mDNS (découverte du registre, IS-09) annule son ServiceBrowser avant de fermer Zeroconf. Fermer Zeroconf seul laissait le fil du navigateur bloqué pour toujours : sans registre NMOS sur le réseau, environ 250 fils perdus par heure dans l'orchestrateur."
     ],
